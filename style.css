@@ -70,7 +70,7 @@ nav{left:0}nav a[aria-current]:not(:last-child){color:var(--r)}
 #work #archiveLink span{color:inherit;font-size:1.15em}
 #work #archiveLink:hover{background:var(--r)}
 #work #film.wheel-ready{height:calc(100svh - var(--head) + var(--wheel-steps)*clamp(180px,34svh,300px))}
-#work .wheel-ready #stage{position:sticky;top:var(--head);height:calc(100svh - var(--head));min-height:0;display:grid;grid-template-columns:29% 71%;align-items:stretch;overflow:hidden}
+#work .wheel-ready #stage{position:sticky;top:var(--head);height:calc(100svh - var(--head));min-height:0;display:grid;grid-template-columns:29% 71%;align-items:stretch;overflow:hidden;overflow:clip}
 #work .wheel-ready .wheel-deck{
  display:block;position:relative;padding:0;min-width:0;min-height:0;
  /* Fade the full stack, including its shadows, at the stage's clipping edges. */
