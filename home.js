@@ -93,26 +93,3 @@ function scrollFrame(){moveFilm();
 let wheelFrame=0;
 function scheduleScrollFrame(){if(!wheelFrame)wheelFrame=requestAnimationFrame(()=>{wheelFrame=0;scrollFrame()})}
 addEventListener('scroll',scheduleScrollFrame,{passive:true});addEventListener('resize',scheduleScrollFrame);scrollFrame();
-function makeMark(){
- const box=$('#art'),outline=box.querySelector('path'),len=outline.getTotalLength();
- const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true});
- const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(36,1,.1,2000);
- cam.position.z=540;
- const pts=Array.from({length:280},(_,i)=>{let p=outline.getPointAtLength(i*len/280);return new THREE.Vector2(p.x-1350,145-p.y)});
- const geo=new THREE.ExtrudeGeometry(new THREE.Shape(pts),{depth:53,bevelSize:2,bevelThickness:2,bevelSegments:3});geo.center();
- const mark=new THREE.Mesh(geo,[new THREE.MeshStandardMaterial({color:0xeb3238,roughness:.33}),new THREE.MeshStandardMaterial({color:0x161b6f,roughness:.38})]);
- scene.add(mark,new THREE.AmbientLight(0xffffff,1.05));const sun=new THREE.DirectionalLight(0xffffff,2.05);sun.position.set(3,4,5);scene.add(sun);const rim=new THREE.DirectionalLight(0xdbe5ff,.7);rim.position.set(-4,1,2);scene.add(rim);
- renderer.setPixelRatio(Math.min(devicePixelRatio,2));
- function resize(){cam.aspect=box.clientWidth/box.clientHeight;cam.updateProjectionMatrix();renderer.setSize(box.clientWidth,box.clientHeight,false)}
- resize();box.append(renderer.domElement);box.querySelector('svg').style.display='none';
- let x=0,y=0;
- function draw(ms){if(box.getBoundingClientRect().bottom>0){
- mark.rotation.y=-.4+(reduce?0:Math.sin(ms*.0009)*.21+scrollY/innerHeight*2.5+x);
- mark.rotation.x=.18+y;mark.rotation.z=.09;renderer.render(scene,cam)}
- if(!reduce)requestAnimationFrame(draw)}
- addEventListener('resize',()=>{resize();if(reduce)draw(0)});
- if(!reduce)addEventListener('pointermove',e=>{x=(e.clientX/innerWidth-.5)*.36;y=(e.clientY/innerHeight-.5)*.24});
- draw(0);
-}
-try{makeMark()}catch(e){console.info('Using SVG fallback')}
-
