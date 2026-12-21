@@ -180,20 +180,16 @@ nav{left:0}nav a[aria-current]:not(:last-child){color:var(--r)}
  grid-column:1/-1;grid-row:1;justify-self:center;align-self:end;position:relative;
  width:min(76%,1080px);aspect-ratio:3/2;margin-top:clamp(-132px,-8.7vw,-54px);
  isolation:isolate;pointer-events:none;
-
-
-
-
+ mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent 18%,#000 31%);
+ mask-composite:intersect;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent 18%,#000 31%);
+ -webkit-mask-composite:source-in;
 }
 .home-page .keyboard-art{
  position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain;transform:none;z-index:0;
  mask-image:none;-webkit-mask-image:none;mix-blend-mode:normal;
 }
-.keyboard-vector{display:block;overflow:hidden;contain:paint}
-.vector-key .keycap{transform-box:fill-box;transform-origin:center}
-.vector-key.is-pressed .keyface{fill:#ed4c3d;stroke:#f6bca4;stroke-width:2}
-.vector-key.is-pressed text{fill:#201d18}
-.vector-finger.is-reaching .finger-shine{opacity:.5}
+.keyboard-photo-rig{display:block;overflow:hidden;contain:paint}
 .home-page .command-lead{height:1.2em;min-height:1.2em;overflow:hidden}
 
 .home-page .paper-services{grid-row:1}
