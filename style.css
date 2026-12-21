@@ -120,12 +120,12 @@ nav{left:0}nav a[aria-current]:not(:last-child){color:var(--r)}
 
 
 /* Homepage hero — editorial paper collage. */
-.home-page nav{background:#f2f0e9eb;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom-color:#161b6f24;transition:background .35s}
+.home-page nav{background:#f4ede1eb;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom-color:#161b6f24;transition:background .35s}
 .home-page.scrolled nav{background:#fffffff0}
 .home-page .hero-paper{
  display:block;position:relative;isolation:isolate;overflow:hidden;
  margin:0;padding:calc(108px + 14vw) 4vw 0;min-height:0;
- background:radial-gradient(ellipse at 50% 65%,#f8f7f0 0%,#f1efe7 60%,#ebe8de 100%);color:#252521;
+ background:#f4ede1 url('assets/editorial-paper.webp') repeat;color:#252521;
 }
 .paper-composition{position:relative;max-width:1600px;margin:auto;text-align:center}
 .paper-title{position:relative;z-index:2;margin:0 auto}
@@ -141,7 +141,7 @@ nav{left:0}nav a[aria-current]:not(:last-child){color:var(--r)}
 .command-action>span{font-size:22px;line-height:1}
 .project-command:hover .command-action{background:var(--b)}
 .paper-visual{position:relative;display:grid;grid-template-columns:1fr minmax(0, min(64%, 900px)) 1fr;align-items:end;height:clamp(275px,31vw,480px);margin:-8px auto 0;isolation:isolate;overflow:hidden}
-.keyboard-art{position:absolute;z-index:-1;top:-24%;left:50%;width:min(76%,1080px);height:auto;max-width:none;transform:translateX(-50%);mix-blend-mode:multiply;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 22%);mask-composite:intersect;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 22%);-webkit-mask-composite:source-in}
+.keyboard-art{position:absolute;z-index:-1;top:-24%;left:50%;width:min(76%,1080px);height:auto;max-width:none;transform:translateX(-50%);mix-blend-mode:normal;mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent 17%,#000 31%);mask-composite:intersect;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent 17%,#000 31%);-webkit-mask-composite:source-in}
 .paper-services{grid-column:1;justify-self:start;align-self:end;text-align:left;margin-bottom:clamp(25px,3vw,48px);width:max-content;max-width:100%;position:relative;z-index:3}
 .paper-services a{display:flex;justify-content:space-between;gap:20px;width:100%;padding:9px 0;border-bottom:1px solid #25252135;color:#363631;font-size:clamp(11px,1.03vw,16px);font-weight:500;white-space:normal}
 .paper-services a:hover{color:var(--r);border-color:var(--r)}
@@ -160,7 +160,7 @@ nav{left:0}nav a[aria-current]:not(:last-child){color:var(--r)}
  .command-action{font-size:12px;padding:9px 11px;gap:5px}
  .command-action>span{font-size:18px}
  .paper-visual{display:grid;height:clamp(280px,71vw,460px);grid-template-columns:1fr 1fr;margin:0 -5vw;padding:0 5vw}
- .keyboard-art{width:112%;top:-12%;mask-image:linear-gradient(180deg,transparent,#000 18%,#000 88%,transparent 100%);-webkit-mask-image:linear-gradient(180deg,transparent,#000 18%,#000 88%,transparent 100%);mask-composite:add;-webkit-mask-composite:source-over}
+ .keyboard-art{width:112%;top:-12%;mask-image:linear-gradient(180deg,transparent 12%,#000 30%,#000 88%,transparent 100%);-webkit-mask-image:linear-gradient(180deg,transparent 12%,#000 30%,#000 88%,transparent 100%);mask-composite:add;-webkit-mask-composite:source-over}
  .paper-services{grid-column:1;margin:0 0 17px;background:#f4f1eac9;padding:4px 8px}
  .paper-services a{font-size:11px;padding:6px 0}
  .home-page .paper-work{grid-column:2;margin:0 0 17px;background:#f4f1eac9;padding:6px 8px;font-size:13px}
