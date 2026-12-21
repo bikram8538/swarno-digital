@@ -6,6 +6,29 @@ const wheelInfo=$('.wheel-info'),wheelName=$('#wheelName'),wheelCategory=$('#whe
 const wheelPrev=$('#wheelPrev'),wheelNext=$('#wheelNext'),wheelCount=$('#wheelCount');
 const clamp=v=>Math.max(0,Math.min(1,v));
 let wheelIndex=-1;
+const workSection=$('#work');
+// Read each card's own frame palette once; keep the ambient colors light enough
+// for the existing navy text. Interpolate fractional progress, not just index changes.
+const readColor=(el,key)=>{
+ const hex=el.style.getPropertyValue(key).trim();
+ return /^#[a-f\d]{6}$/i.test(hex)?hex.slice(1).match(/../g).map(v=>parseInt(v,16)):[174,183,220];
+};
+const mixColor=(a,b,t)=>a.map((v,i)=>v+(b[i]-v)*t);
+const light=[247,247,251];
+const wheelPalettes=panels.map(el=>{
+ const a=readColor(el,'--project-a'),b=readColor(el,'--project-b'),c=readColor(el,'--project-c');
+ return [mixColor(light,a,.24),mixColor(light,b,.055),mixColor(light,mixColor(a,c,.45),.42)];
+});
+const ambientKeys=['--wheel-wash','--wheel-base','--wheel-glow'];
+let lastTone='';
+function updateWheelTone(t){
+ const i=Math.floor(t),f=t-i,a=wheelPalettes[i],b=wheelPalettes[Math.min(i+1,wheelPalettes.length-1)];
+ const colors=a.map((color,k)=>'rgb('+mixColor(color,b[k],f).map(Math.round).join(',')+')');
+ const signature=colors.join('|');
+ if(signature===lastTone)return;
+ lastTone=signature;
+ colors.forEach((color,k)=>workSection.style.setProperty(ambientKeys[k],color));
+}
 if(!reduce){
  film.classList.add('wheel-ready');
  film.style.setProperty('--wheel-steps',panels.length-1);
@@ -18,6 +41,7 @@ function moveFilm(){
  const pinTop=parseFloat(getComputedStyle(stage).top)||0;
  const t=clamp((pinTop-box.top)/range)*(panels.length-1);
  const active=Math.round(t),n=panels.length;
+ updateWheelTone(t);
  if(active!==wheelIndex){
   wheelIndex=active;
   wheelName.textContent=panels[active].dataset.name;
