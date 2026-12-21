@@ -43,25 +43,43 @@ nav{left:0}nav a[aria-current]:not(:last-child){color:var(--r)}
 
 
 /* Homepage selected work — native-scroll project wheel */
-#work{padding:0;background:#f4f5fb;overflow:clip}
+#work{
+ padding:0;overflow:clip;
+ --wheel-wash:#f9e2e5;--wheel-base:#f7f3f6;--wheel-glow:#f1d2d9;
+ background:
+ linear-gradient(to bottom,#f4f5fb 0,transparent clamp(80px,12vw,180px),transparent calc(100% - clamp(80px,10vw,150px)),#fff 100%),
+ radial-gradient(ellipse at 78% 50%,var(--wheel-glow),transparent 66%),
+ linear-gradient(110deg,var(--wheel-base),var(--wheel-wash));
+}
+#work + #identities{border-top:0}
 #work .heading{margin:0;padding:clamp(55px,7vw,112px) 5vw clamp(22px,3vw,48px)}
 #work #film{height:auto;position:relative}
 #work #stage{position:relative;top:auto;height:auto;background:transparent;overflow:visible}
 #work .wheel-deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:0 5vw}
-#work .wheel-card{display:block;min-width:0;border-radius:12px;overflow:hidden;background:white;box-shadow:0 12px 32px #161b6f1a;isolation:isolate}
-#work .wheel-card img{display:block;width:100%;height:auto;aspect-ratio:1.6;object-fit:cover;object-position:top center}
-#work .wheel-card-name{padding:14px 16px;display:flex;justify-content:space-between;gap:8px;font-size:15px;font-weight:500;letter-spacing:-.015em}
+#work .wheel-card{
+ display:block;min-width:0;padding:clamp(9px,1.4vw,22px);border-radius:clamp(13px,1.55vw,24px);overflow:hidden;
+ background:linear-gradient(135deg,var(--project-a,#a5b7e6) 0%,var(--project-b,#344680) 55%,var(--project-c,#d9e2f7) 100%);
+ border:1px solid #ffffff42;box-shadow:0 12px 32px #161b6f1a;isolation:isolate
+}
+#work .wheel-card img{display:block;width:100%;height:auto;aspect-ratio:1.6;object-fit:cover;object-position:top center;border-radius:clamp(7px,.8vw,12px);outline:1px solid #ffffff48;outline-offset:-1px;background:white}
+#work .wheel-card-name{padding:14px 10px 0;display:flex;justify-content:space-between;gap:8px;font-size:15px;font-weight:500;letter-spacing:-.015em;color:var(--b);background:#ffffffda;border-radius:8px;margin-top:8px;padding:9px 10px}
 #work .wheel-card:focus-visible,#work .wheel-arrow:focus-visible,#work #archiveLink:focus-visible{outline:3px solid var(--r);outline-offset:4px}
 #work .wheel-info[hidden]{display:none}
-#work .wheel-cta{display:flex;justify-content:center;align-items:center;padding:clamp(42px,6vw,96px) 5vw;border-bottom:1px solid var(--line)}
+#work .wheel-cta{display:flex;justify-content:center;align-items:center;padding:clamp(42px,6vw,96px) 5vw}
 #work #archiveLink{display:inline-flex;align-items:center;justify-content:center;gap:28px;font-size:clamp(16px,1.35vw,22px);line-height:1.25;letter-spacing:-.02em;padding:17px 26px;border-radius:100px;background:var(--b);color:#fff;margin:0}
 #work #archiveLink span{color:inherit;font-size:1.15em}
 #work #archiveLink:hover{background:var(--r)}
 #work #film.wheel-ready{height:calc(100svh - var(--head) + var(--wheel-steps)*clamp(180px,34svh,300px))}
 #work .wheel-ready #stage{position:sticky;top:var(--head);height:calc(100svh - var(--head));min-height:0;display:grid;grid-template-columns:29% 71%;align-items:stretch;overflow:hidden}
-#work .wheel-ready .wheel-deck{display:block;position:relative;padding:0;min-width:0;min-height:0}
-#work .wheel-ready .wheel-card{position:absolute;left:56%;top:50%;width:min(49vw,600px,75svh);aspect-ratio:1.6;box-shadow:0 22px 45px #121a4838,0 0 0 1px #161b6f15;transform-origin:center;will-change:transform;backface-visibility:hidden;transition:none}
-#work .wheel-ready .wheel-card img{height:100%}
+#work .wheel-ready .wheel-deck{
+ display:block;position:relative;padding:0;min-width:0;min-height:0;
+ /* Fade the full stack, including its shadows, at the stage's clipping edges. */
+ --wheel-fade:clamp(36px,10svh,100px);
+ -webkit-mask-image:linear-gradient(to bottom,transparent,#000 var(--wheel-fade),#000 calc(100% - var(--wheel-fade)),transparent);
+ mask-image:linear-gradient(to bottom,transparent,#000 var(--wheel-fade),#000 calc(100% - var(--wheel-fade)),transparent)
+}
+#work .wheel-ready .wheel-card{position:absolute;left:56%;top:50%;width:min(49vw,600px,75svh);aspect-ratio:auto;box-shadow:0 22px 45px #121a4838,0 0 0 1px #161b6f15;transform-origin:center;will-change:transform;backface-visibility:hidden;transition:none}
+#work .wheel-ready .wheel-card img{height:auto;aspect-ratio:1.6;object-fit:cover}
 #work .wheel-ready .wheel-card-name{display:none}
 #work .wheel-ready .wheel-card.is-current{box-shadow:0 28px 65px #121a4840,0 0 0 1px #161b6f20}
 #work .wheel-ready .wheel-info{position:relative;z-index:110;align-self:center;padding:0 0 0 5vw;min-width:0;pointer-events:none}
@@ -77,8 +95,8 @@ nav{left:0}nav a[aria-current]:not(:last-child){color:var(--r)}
  #work .wheel-deck{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
  #work .wheel-ready #stage{grid-template-columns:100%;grid-template-rows:minmax(0,1fr) auto}
  #work .wheel-ready .wheel-deck{grid-row:1;grid-column:1}
- #work .wheel-ready .wheel-card{left:57%;top:50%;width:min(76vw,520px,79svh);border-radius:9px}
- #work .wheel-ready .wheel-info{grid-row:2;grid-column:1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 5vw 22px;background:#f4f5fb;box-shadow:0 -12px 24px #f4f5fb}
+ #work .wheel-ready .wheel-card{left:57%;top:50%;width:min(76vw,520px,79svh);padding:clamp(8px,2.2vw,16px);border-radius:15px}
+ #work .wheel-ready .wheel-info{grid-row:2;grid-column:1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 5vw 22px;background:transparent;box-shadow:none}
  #work .wheel-details{min-width:0;flex:1}
  #work .wheel-category{font-size:9px;margin-bottom:6px}
  #work #wheelName{font-size:clamp(20px,6vw,32px);margin:0}
@@ -94,6 +112,7 @@ nav{left:0}nav a[aria-current]:not(:last-child){color:var(--r)}
  #work .wheel-ready #stage{grid-template-columns:29% 71%;grid-template-rows:100%}
  #work .wheel-ready .wheel-info{grid-row:1;grid-column:1;display:block;padding:0 0 0 5vw;background:transparent;box-shadow:none}
  #work .wheel-ready .wheel-deck{grid-row:1;grid-column:2}
- #work .wheel-ready .wheel-card{width:min(49vw,80svh);left:56%}
+ #work .wheel-ready .wheel-card{width:min(49vw,80svh);left:56%;padding:clamp(6px,1.2vw,13px)}
+ #work .wheel-ready .wheel-deck{--wheel-fade:24px}
  #work #wheelName{font-size:clamp(20px,3.2vw,35px);margin-bottom:12px}
 }
