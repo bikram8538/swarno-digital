@@ -180,36 +180,22 @@ nav{left:0}nav a[aria-current]:not(:last-child){color:var(--r)}
  grid-column:1/-1;grid-row:1;justify-self:center;align-self:end;position:relative;
  width:min(76%,1080px);aspect-ratio:3/2;margin-top:clamp(-132px,-8.7vw,-54px);
  isolation:isolate;pointer-events:none;
- mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent 18%,#000 31%);
- mask-composite:intersect;
- -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent 18%,#000 31%);
- -webkit-mask-composite:source-in;
+
+
+
+
 }
 .home-page .keyboard-art{
  position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:contain;transform:none;z-index:0;
  mask-image:none;-webkit-mask-image:none;mix-blend-mode:normal;
 }
-.key-light{
- position:absolute;left:var(--key-x,50%);top:var(--key-y,50%);width:var(--key-w,3.4%);height:var(--key-h,5%);
- z-index:1;opacity:0;transform:translate(-50%,-50%);
- border-radius:14%;background:#eb323864;box-shadow:inset 0 1px 2px #6b1719a0,0 0 7px #eb323877;
- border:1px solid #eb323899;
-}
-.typing-hand{
- position:absolute;inset:0;z-index:2;opacity:0;
- background:url('assets/editorial-keyboard.webp?v=paper-hero-2') center/100% 100% no-repeat;
- will-change:transform,opacity;
-}
-.typing-hand-left{
- transform-origin:31% 87%;
- mask-image:radial-gradient(ellipse 16% 28% at 30.7% 67%,#000 42%,#000b 64%,transparent 95%);
- -webkit-mask-image:radial-gradient(ellipse 16% 28% at 30.7% 67%,#000 42%,#000b 64%,transparent 95%);
-}
-.typing-hand-right{
- transform-origin:67% 90%;
- mask-image:radial-gradient(ellipse 17% 28% at 64.6% 70%,#000 42%,#000b 64%,transparent 95%);
- -webkit-mask-image:radial-gradient(ellipse 17% 28% at 64.6% 70%,#000 42%,#000b 64%,transparent 95%);
-}
+.keyboard-vector{display:block;overflow:hidden;contain:paint}
+.vector-key .keycap{transform-box:fill-box;transform-origin:center}
+.vector-key.is-pressed .keyface{fill:#ed4c3d;stroke:#f6bca4;stroke-width:2}
+.vector-key.is-pressed text{fill:#201d18}
+.vector-finger.is-reaching .finger-shine{opacity:.5}
+.home-page .command-lead{height:1.2em;min-height:1.2em;overflow:hidden}
+
 .home-page .paper-services{grid-row:1}
 .home-page .paper-work{grid-row:1}
 .typing-toggle{
@@ -223,12 +209,13 @@ nav{left:0}nav a[aria-current]:not(:last-child){color:var(--r)}
 @media(max-width:900px){.keyboard-scene{width:83%;margin-top:clamp(-100px,-9vw,-46px)}}
 @media(max-width:700px){
  .home-page .paper-visual{grid-template-columns:1fr 1fr;grid-template-rows:auto auto;row-gap:15px;padding-bottom:16px}
- .keyboard-scene{width:112%;margin-top:-36px;grid-column:1/-1;grid-row:1;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(180deg,transparent 13%,#000 30%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent),linear-gradient(180deg,transparent 13%,#000 30%)}
+ .keyboard-scene{width:112%;margin-top:-36px;grid-column:1/-1;grid-row:1;}
  .home-page .paper-services{grid-row:2;margin:0;align-self:end;background:none;padding:0}
  .home-page .paper-work{grid-row:2;margin:0;align-self:end;background:none;padding:0 0 6px}
  .home-page .command-lead{font-size:clamp(12px,3.5vw,18px)}
  .typing-toggle{right:5vw;top:12px;width:28px;height:28px;font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){
- .typing-toggle,.key-light,.typing-hand{display:none!important}
+ .typing-toggle{display:none!important}
 }
+

@@ -94,78 +94,93 @@ let wheelFrame=0;
 function scheduleScrollFrame(){if(!wheelFrame)wheelFrame=requestAnimationFrame(()=>{wheelFrame=0;scrollFrame()})}
 addEventListener('scroll',scheduleScrollFrame,{passive:true});addEventListener('resize',scheduleScrollFrame);scrollFrame();
 
-// The service ticker and the artwork share one clock. Each character maps to
-// the photographed keyboard coordinates, including the physical Backspace key.
+
+// All keycaps and finger joints live inside a stationary SVG. Only the
+// corresponding digit's silhouette, nail and creases are redrawn.
 (function setupHeroTyping(){
- const hero=document.querySelector('.hero-paper');
- const output=document.getElementById('typedService');
- if(!hero||!output||reduce)return;
- const keyLight=hero.querySelector('.key-light');
- const left=hero.querySelector('.typing-hand-left');
- const right=hero.querySelector('.typing-hand-right');
+ const hero=document.querySelector('.hero-paper'),output=document.getElementById('typedService'),svg=hero?.querySelector('.keyboard-vector');
+ if(!hero||!output||!svg||reduce)return;
  const toggle=hero.querySelector('.typing-toggle');
  const services=['Web Development','Mobile Apps','Digital Marketing','E-commerce','Custom Software','Graphic Design'];
- // Original artwork is 1536 x 1024. Coordinates are centres of its actual keys.
- const keys={Q:[446,478],W:[508,478],E:[570,478],R:[631,478],T:[694,478],Y:[756,478],U:[819,478],I:[881,478],O:[944,478],P:[1005,478],A:[473,540],S:[534,540],D:[592,540],F:[653,540],G:[715,540],H:[776,540],J:[838,540],K:[900,540],L:[961,540],Z:[476,603],X:[542,603],C:[619,603],V:[678,603],B:[739,603],N:[800,603],M:[861,603],'-':[1081,416],' ':[740,693,170,47],Backspace:[1170,415,91,48]};
- let service=0,position=0,phase='type',timer=0,userPaused=false,visible=true,started=false;
- let keyAnimation=null,leftAnimation=null,rightAnimation=null;
- const percent=(value,total)=>value/total*100+'%';
- function strike(character){
-  const back=character==='Backspace',key=keys[back?character:character.toUpperCase()];
-  if(!key||typeof keyLight.animate!=='function')return;
-  const [x,y,w=49,h=47]=key;
-  keyLight.style.setProperty('--key-x',percent(x,1536));
-  keyLight.style.setProperty('--key-y',percent(y,1024));
-  keyLight.style.setProperty('--key-w',percent(w,1536));
-  keyLight.style.setProperty('--key-h',percent(h,1024));
-  keyAnimation?.cancel();
-  keyAnimation=keyLight.animate([
-   {opacity:0,transform:'translate(-50%,-50%) scale(1)'},
-   {opacity:1,transform:'translate(-50%,-50%) scale(.94)',offset:.25},
-   {opacity:.65,transform:'translate(-50%,-50%) scale(.99)',offset:.55},
-   {opacity:0,transform:'translate(-50%,-50%) scale(1)'}
-  ],{duration:back?145:205,easing:'ease-out'});
-  const useLeft=!back&&x<768,hand=useLeft?left:right;
-  const direction=useLeft?-1:1;
-  const toward=(x-(useLeft?480:970))/320;
-  const dx=Math.max(-.7,Math.min(.7,toward))*0.8;
-  const endX=back?1.1:dx;
-  const lifting=back?-1.2:-.55;
-  const turn=back?-1.65:direction*.9;
-  if(useLeft)leftAnimation?.cancel();else rightAnimation?.cancel();
-  const animation=hand.animate([
-   {opacity:0,transform:'translate(0,0) rotate(0deg)'},
-   {opacity:1,transform:'translate('+endX+'%,'+lifting+'%) rotate('+turn+'deg)',offset:.32},
-   {opacity:1,transform:'translate('+endX*.3+'%,.23%) rotate('+(-turn*.3)+'deg)',offset:.62},
-   {opacity:0,transform:'translate(0,0) rotate(0deg)'}
-  ],{duration:back?145:205,easing:'ease-in-out'});
-  if(useLeft)leftAnimation=animation;else rightAnimation=animation;
+ const model={"fingers":{"L4":{"base":[418,675],"rest":[440,565],"width":44,"bend":-8},"L3":{"base":[456,663],"rest":[488,534],"width":48,"bend":-7},"L2":{"base":[493,664],"rest":[532,512],"width":52,"bend":-4},"L1":{"base":[531,688],"rest":[588,558],"width":51,"bend":5},"L0":{"base":[551,761],"rest":[619,677],"width":52,"bend":25},"R1":{"base":[1003,697],"rest":[914,562],"width":51,"bend":-5},"R2":{"base":[1041,677],"rest":[978,536],"width":52,"bend":4},"R3":{"base":[1079,680],"rest":[1031,553],"width":48,"bend":7},"R4":{"base":[1118,691],"rest":[1083,589],"width":44,"bend":8},"R0":{"base":[985,773],"rest":[901,688],"width":52,"bend":-25}},"keys":{"~":[352.04,414.5],"1":[413.11,414.5],"2":[474.18,414.5],"3":[535.24,414.5],"4":[596.3,414.5],"5":[657.38,414.5],"6":[718.44,414.5],"7":[779.5,414.5],"8":[840.57,414.5],"9":[901.64,414.5],"0":[962.71,414.5],"-":[1023.77,414.5],"+":[1084.85,414.5],"Backspace":[1168.44,414.5],"Tab":[366.25,478.5],"Q":[441.33,478.5],"W":[501.99,478.5],"E":[562.65,478.5],"R":[623.32,478.5],"T":[683.98,478.5],"Y":[744.65,478.5],"U":[805.31,478.5],"I":[865.97,478.5],"O":[926.64,478.5],"P":[987.3,478.5],"[":[1047.97,478.5],"]":[1108.63,478.5],"\\":[1180.23,478.5],"CapsLock":[375.55,542.5],"A":[460.41,542.5],"S":[522.01,542.5],"D":[583.62,542.5],"F":[645.25,542.5],"G":[706.85,542.5],"H":[768.46,542.5],"J":[830.07,542.5],"K":[891.69,542.5],"L":[953.3,542.5],";":[1014.91,542.5],"'":[1076.54,542.5],"Enter":[1164.42,542.5],"Shift":[389.89,606.5],"Z":[489.41,606.5],"X":[551.63,606.5],"C":[613.88,606.5],"V":[676.11,606.5],"B":[738.34,606.5],"N":[800.58,606.5],"M":[862.81,606.5],",":[925.04,606.5],".":[987.27,606.5],"/":[1049.5,606.5],"ShiftRight":[1151.07,606.5],"Control":[357.27,670.5],"Alt":[433.25,670.5],"Meta":[512.54,670.5]," ":[771.5,670.5],"MetaRight":[1030.46,670.5],"AltRight":[1109.75,670.5],"ControlRight":[1185.73,670.5]}};
+ const keys=new Map([...svg.querySelectorAll('[data-key]')].map(key=>[key.dataset.key,key]));
+ const digits=new Map([...svg.querySelectorAll('[data-finger]')].map(el=>{
+  const f=model.fingers[el.dataset.finger];
+  return [el.dataset.finger,{el,f,skin:el.querySelector('.finger-skin'),ink:el.querySelector('.finger-ink'),nail:el.querySelector('.finger-nail'),crease:el.querySelector('.finger-creases'),shine:el.querySelector('.finger-shine')}];
+ }));
+ const assignment={Q:'L4',A:'L4',Z:'L4',W:'L3',S:'L3',X:'L3',E:'L2',D:'L2',C:'L2',R:'L1',T:'L1',F:'L1',G:'L1',V:'L1',B:'L1',Y:'R1',U:'R1',H:'R1',J:'R1',N:'R1',M:'R1',I:'R2',K:'R2',O:'R3',L:'R3',P:'R4','-':'R4',' ':'L0',Backspace:'R4'};
+ let service=0,position=0,phase='type',timer=0,frame=0,userPaused=false,visible=true,started=false,active=null;
+ const smooth=t=>t*t*(3-2*t);
+ const mix=(a,b,t)=>a+(b-a)*t;
+ function pose(d,tip,press=0){
+  const {f}=d,[bx,by]=f.base,[tx,ty]=tip,dx=tx-bx,dy=ty-by,len=Math.max(1,Math.hypot(dx,dy)),nx=-dy/len,ny=dx/len;
+  const w=f.width,bend=f.bend*(1-.35*press);
+  const p=(t,side)=>[bx+dx*t+nx*side,by+dy*t+ny*side].map(n=>n.toFixed(1)).join(' ');
+  const shape='M'+p(0,w*.51)+' Q'+p(.43,bend+w*.53)+' '+p(.82,bend*.35+w*.39)+' Q'+p(1.055,w*.34)+' '+p(1.055,0)+' Q'+p(1.055,-w*.34)+' '+p(.82,bend*.35-w*.39)+' Q'+p(.43,bend-w*.53)+' '+p(0,-w*.51)+' Z';
+  const nail='M'+p(.79,w*.21)+' Q'+p(.95,w*.24)+' '+p(1,0)+' Q'+p(.95,-w*.24)+' '+p(.79,-w*.21)+' Q'+p(.75,0)+' '+p(.79,w*.21)+' Z';
+  const crease=t=>'M'+p(t,w*.27)+' Q'+p(t+.035,0)+' '+p(t,-w*.26);
+  d.skin.setAttribute('d',shape);d.ink.setAttribute('d',shape);d.nail.setAttribute('d',nail);
+  d.crease.setAttribute('d',crease(.52)+' '+crease(.59));
+  d.shine.setAttribute('d','M'+p(.17,w*.11)+' Q'+p(.52,w*.14+bend*.35)+' '+p(.74,w*.12));
+ }
+ function resetStroke(){
+  cancelAnimationFrame(frame);frame=0;
+  if(!active)return;
+  pose(active.d,active.d.f.rest);
+  active.d.el.classList.remove('is-reaching');
+  active.key.classList.remove('is-pressed');
+  active.cap.removeAttribute('transform');
+  active=null;
  }
  function canRun(){return started&&visible&&!document.hidden&&!userPaused}
  function schedule(ms){clearTimeout(timer);if(canRun())timer=setTimeout(step,ms)}
+ // On the contact frame the finger reaches the key, the keycap depresses,
+ // and the actual text changes. Release returns the digit to its rest pose.
+ function strike(character,onContact,done){
+  const char=character==='Backspace'?character:character.toUpperCase();
+  const d=digits.get(assignment[char]),key=keys.get(char),target=model.keys[char];
+  if(!d||!key||!target){onContact();done();return}
+  resetStroke();
+  const duration=char==='Backspace'?235:285+(position%3)*20;
+  const [tx,ty]=target;
+  // Contact near the lower edge, with a short lift before tapping.
+  const at=[tx,ty+(char==='Backspace'?18:7)];
+  const cap=key.querySelector('.keycap');
+  let start=null,contacted=false;
+  active={d,key,cap};
+  d.el.classList.add('is-reaching');
+  function tick(now){
+   if(!canRun()){resetStroke();return}
+   if(start===null)start=now;
+   const p=Math.min(1,(now-start)/duration);
+   const reach=p<.42?smooth(p/.42):p<.64?1:1-smooth((p-.64)/.36);
+   const press=p<.42?0:p<.54?smooth((p-.42)/.12):p<.7?1-smooth((p-.54)/.16):0;
+   const arc=p<.42?Math.sin(Math.PI*p/.42)*13:0;
+   pose(d,[mix(d.f.rest[0],at[0],reach),mix(d.f.rest[1],at[1],reach)-arc+press*4],press);
+   if(p>=.42&&p<.7){key.classList.add('is-pressed');cap.setAttribute('transform','translate(0 '+(press*5).toFixed(1)+')')}
+   else{key.classList.remove('is-pressed');cap.removeAttribute('transform')}
+   if(!contacted&&p>=.48){contacted=true;onContact()}
+   if(p<1)frame=requestAnimationFrame(tick);
+   else{resetStroke();done()}
+  }
+  frame=requestAnimationFrame(tick);
+ }
  function step(){
   if(!canRun())return;
   const word=services[service];
   if(phase==='type'){
-   if(position<word.length){
-    strike(word[position]);position++;output.textContent=word.slice(0,position);
-    schedule(125+(position%3)*24);return;
-   }
+   if(position<word.length){strike(word[position],()=>{position++;output.textContent=word.slice(0,position)},()=>schedule(18));return}
    phase='erase';schedule(1450);return;
   }
-  if(position>0){
-   strike('Backspace');position--;output.textContent=word.slice(0,position);
-   schedule(85);return;
-  }
+  if(position>0){strike('Backspace',()=>{position--;output.textContent=word.slice(0,position)},()=>schedule(10));return}
   service=(service+1)%services.length;phase='type';schedule(400);
  }
  function sync(){
   clearTimeout(timer);
-  const paused=!canRun();
-  hero.classList.toggle('typing-paused',paused);
-  if(paused){keyAnimation?.cancel();leftAnimation?.cancel();rightAnimation?.cancel()}
-  else schedule(260);
+  hero.classList.toggle('typing-paused',!canRun());
+  if(!canRun())resetStroke();else if(!active)schedule(250);
  }
+ digits.forEach(d=>pose(d,d.f.rest));
  toggle.hidden=false;
  toggle.addEventListener('click',()=>{
   userPaused=!userPaused;
@@ -179,9 +194,6 @@ addEventListener('scroll',scheduleScrollFrame,{passive:true});addEventListener('
   observer.observe(hero);
  }
  document.addEventListener('visibilitychange',sync);
- function start(){
-  if(started)return;started=true;output.textContent='';sync();
- }
- if(document.readyState==='complete')start();
- else window.addEventListener('load',start,{once:true});
+ function start(){if(started)return;started=true;output.textContent='';sync()}
+ if(document.readyState==='complete')start();else window.addEventListener('load',start,{once:true});
 })();
