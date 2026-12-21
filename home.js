@@ -84,6 +84,9 @@ stage.addEventListener('keydown',e=>{
  }
 });
 function scrollFrame(){moveFilm();
+ const w=document.documentElement.clientWidth,m=w<=700,top=m?90:105,end= Math.min(m?175:Math.min(225,w*.28),w*.56),k=Math.min(1,Math.max(0,scrollY/(top+w*.08))),s=reduce||document.body.classList.contains('archive')?1:1-(1-k)**2;
+ brand.style.transform='translate('+w*.04+'px,'+(top*(1-s)+((m?62:76)-end*.149)/2*s)+'px) scale('+(1-s+s*end/brand.offsetWidth)+')';
+ document.body.classList.toggle('scrolled',scrollY>60);
  const p=(innerHeight-words.getBoundingClientRect().top)/(innerHeight*.6);
  Array.from(words.children).forEach((a,i)=>a.style.opacity=reduce||p>i/words.children.length?1:.26)
 }
@@ -94,7 +97,7 @@ function makeMark(){
  const box=$('#art'),outline=box.querySelector('path'),len=outline.getTotalLength();
  const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true});
  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(36,1,.1,2000);
- cam.position.z=480;
+ cam.position.z=540;
  const pts=Array.from({length:280},(_,i)=>{let p=outline.getPointAtLength(i*len/280);return new THREE.Vector2(p.x-1350,145-p.y)});
  const geo=new THREE.ExtrudeGeometry(new THREE.Shape(pts),{depth:53,bevelSize:2,bevelThickness:2,bevelSegments:3});geo.center();
  const mark=new THREE.Mesh(geo,[new THREE.MeshStandardMaterial({color:0xeb3238,roughness:.33}),new THREE.MeshStandardMaterial({color:0x161b6f,roughness:.38})]);
