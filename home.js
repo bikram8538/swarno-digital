@@ -1,37 +1,73 @@
 const words=$('#about p');words.innerHTML=words.textContent.split(' ').map(w=>'<span>'+w+'</span>').join(' ');
-const cases=[
-[5,'Jewellery / E-commerce','Jhuli India','From a portrait to the collection','A close portrait opens the store. The jewellery stays in focus while one red button takes visitors to the collection.','The black navigation strip echoes the photograph. As visitors scroll, the image gives way to a catalogue organised around finding a match.'],
-[24,'Art & culture / Editorial','Nature of the Canvas','A landscape sets the scale','The opening photograph fills the width of the page. Above it, the tree symbol and navigation share a narrow strip of sky.','Below the landscape, the page switches to a white background. The short introduction gives readers a quieter space to move from the image into the articles.'],
-[45,'Hospitality / Restaurant','Priya Japan','From the dining room to the menu','A photograph of the dining room introduces Priya before visitors choose a dish. The restaurant mark sits at the centre of the image.','A row of circular food photographs bridges the room and the menu. Visitors can recognise a category by its image before browsing the individual dishes.']];
-const hero=n=>'assets/show'+n+(n===1?'.webp':'.jpg');
-const stage=$('#stage'),film=$('#film');
-const panels=cases.map(([id,kind,name,tag],n)=>{
- const el=document.createElement('button');el.className='scene';el.innerHTML='<img alt="" src="'+hero(n)+'"><div class="caption"><small>0'+(n+1)+' / 03　 ·　 '+kind+'</small><strong>'+name+'</strong><span>'+tag+'</span><i>View project ↗︎</i></div>';
- el.onclick=()=>location.href='projects/'+id+'.html';stage.insertBefore(el,$('.progress'));return el
-});
-function clamp(v){return Math.max(0,Math.min(1,v))}
-function moveFilm(){
- if(reduce||document.body.classList.contains('archive'))return;
- const box=film.getBoundingClientRect(),h=stage.offsetHeight,top=innerHeight-h;
- const t=clamp((top-box.top)/(box.height-h))*3;
- const enter=clamp((box.top-top)/Math.max(1,film.offsetTop-top));
- stage.style.clipPath='inset(0 '+(4*enter)+'vw)';
- panels.forEach((el,n)=>{
- const y=n?clamp((n-t+.16)/.68):0, out=clamp((t-n-.48)/.68);
- el.style.transform='translate3d(0,'+100*y+'%,0)';
- el.firstChild.style.transform='translateY('+(-y*23-out*5)+'%) scale('+(1+y*.08+out*.13+enter*.12)+')';
- const cap=el.lastChild;cap.style.transform='translateY('+(y*70-out*75)+'px)';cap.style.opacity=1-out;
- el.inert=n!==Math.floor(Math.min(2,t+.18));
- });
- $('.progress b').style.transform='scaleX('+(t/3)+')'
+// A curved project wheel driven by native page scrolling.
+const stage=$('#stage'),film=$('#film'),deck=$('.wheel-deck');
+const panels=[...deck.querySelectorAll('.wheel-card')];
+const wheelInfo=$('.wheel-info'),wheelName=$('#wheelName'),wheelCategory=$('#wheelCategory');
+const wheelPrev=$('#wheelPrev'),wheelNext=$('#wheelNext'),wheelCount=$('#wheelCount');
+const clamp=v=>Math.max(0,Math.min(1,v));
+let wheelIndex=-1;
+if(!reduce){
+ film.classList.add('wheel-ready');
+ film.style.setProperty('--wheel-steps',panels.length-1);
+ wheelInfo.hidden=false;
 }
+function moveFilm(){
+ if(reduce||!film.classList.contains('wheel-ready'))return;
+ const box=film.getBoundingClientRect(),range=film.offsetHeight-stage.offsetHeight;
+ if(range<=0)return;
+ const pinTop=parseFloat(getComputedStyle(stage).top)||0;
+ const t=clamp((pinTop-box.top)/range)*(panels.length-1);
+ const active=Math.round(t),n=panels.length;
+ if(active!==wheelIndex){
+  wheelIndex=active;
+  wheelName.textContent=panels[active].dataset.name;
+  wheelCategory.textContent=panels[active].dataset.category;
+  wheelCount.textContent=String(active+1).padStart(2,'0')+' / '+String(n).padStart(2,'0');
+  wheelPrev.disabled=active===0;
+  wheelNext.disabled=active===n-1;
+ }
+ const radiusY=deck.clientHeight*.57, radiusX=deck.clientWidth*.42;
+ panels.forEach((el,i)=>{
+  // Wrap at the far side of the wheel; that part remains outside the visible arc.
+  const d=((i-t+n/2)%n+n)%n-n/2,dist=Math.abs(d),theta=d*.34;
+  const x=-radiusX*(1-Math.cos(theta)),y=radiusY*Math.sin(theta);
+  const scale=1-Math.min(dist,3.5)*.09;
+  const visible=dist<3.35;
+  el.style.transform='translate(-50%, -50%) translate3d('+x+'px,'+y+'px,0) rotate('+d*15+'deg) scale('+scale+')';
+  el.style.zIndex=String(100-Math.round(dist*20));
+  el.style.opacity=String(clamp((3.35-dist)/.42));
+  el.style.visibility=visible?'visible':'hidden';
+  el.style.pointerEvents=visible?'auto':'none';
+  el.tabIndex=i===active?0:-1;
+  el.classList.toggle('is-current',i===active);
+  if(visible)el.removeAttribute('aria-hidden');else el.setAttribute('aria-hidden','true');
+ });
+}
+function jumpWheel(delta){
+ if(reduce)return;
+ const next=Math.max(0,Math.min(panels.length-1,wheelIndex+delta));
+ const top=film.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(stage).top)||0);
+ const range=film.offsetHeight-stage.offsetHeight;
+ window.scrollTo({top:top+range*next/(panels.length-1),behavior:'smooth'});
+}
+wheelPrev.addEventListener('click',()=>jumpWheel(-1));
+wheelNext.addEventListener('click',()=>jumpWheel(1));
+stage.addEventListener('keydown',e=>{
+ if(reduce)return;
+ if(e.key==='ArrowUp'||e.key==='ArrowLeft'||e.key==='ArrowDown'||e.key==='ArrowRight'){
+  e.preventDefault();
+  jumpWheel(e.key==='ArrowUp'||e.key==='ArrowLeft'?-1:1);
+ }
+});
 function scrollFrame(){moveFilm();
  const w=document.documentElement.clientWidth,m=w<=700,top=m?90:105,end= Math.min(m?175:Math.min(225,w*.28),w*.56),k=Math.min(1,Math.max(0,scrollY/(top+w*.08))),s=reduce||document.body.classList.contains('archive')?1:1-(1-k)**2;
  brand.style.transform='translate('+w*.04+'px,'+(top*(1-s)+((m?62:76)-end*.149)/2*s)+'px) scale('+(1-s+s*end/brand.offsetWidth)+')';
  const p=(innerHeight-words.getBoundingClientRect().top)/(innerHeight*.6);
  Array.from(words.children).forEach((a,i)=>a.style.opacity=reduce||p>i/words.children.length?1:.26)
 }
-addEventListener('scroll',scrollFrame,{passive:true});addEventListener('resize',scrollFrame);scrollFrame();
+let wheelFrame=0;
+function scheduleScrollFrame(){if(!wheelFrame)wheelFrame=requestAnimationFrame(()=>{wheelFrame=0;scrollFrame()})}
+addEventListener('scroll',scheduleScrollFrame,{passive:true});addEventListener('resize',scheduleScrollFrame);scrollFrame();
 function makeMark(){
  const box=$('#art'),outline=box.querySelector('path'),len=outline.getTotalLength();
  const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true});
@@ -54,3 +90,4 @@ function makeMark(){
  draw(0);
 }
 try{makeMark()}catch(e){console.info('Using SVG fallback')}
+
