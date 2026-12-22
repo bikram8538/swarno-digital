@@ -93,22 +93,3 @@ function scrollFrame(){moveFilm();
 let wheelFrame=0;
 function scheduleScrollFrame(){if(!wheelFrame)wheelFrame=requestAnimationFrame(()=>{wheelFrame=0;scrollFrame()})}
 addEventListener('scroll',scheduleScrollFrame,{passive:true});addEventListener('resize',scheduleScrollFrame);scrollFrame();
-
-// Keep the existing service links and layout; preview each service on the left.
-(function initServiceVisual(){
- const root=document.querySelector('#capabilities');
- if(!root)return;
- const rows=Array.from(root.querySelectorAll('.offer'));
- const frames=Array.from(root.querySelectorAll('.service-visual-frame'));
- if(rows.length!==frames.length||!rows.length)return;
- let active=0;
- function select(i){
-  if(i===active)return;
-  active=i;
-  frames.forEach((frame,index)=>frame.classList.toggle('is-active',index===i));
- }
- rows.forEach((row,i)=>{
-  row.addEventListener('pointerenter',event=>{if(event.pointerType==='mouse'||event.pointerType==='pen')select(i)});
-  row.addEventListener('focus',()=>select(i));
- });
-})();
