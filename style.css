@@ -215,3 +215,7 @@ nav{left:0}nav a[aria-current]:not(:last-child){color:var(--r)}
  .typing-toggle{display:none!important}
 }
 
+
+/* Photographic hand animation: only this transparent layer changes. */
+.keyboard-motion{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:1;contain:strict}
+@media(prefers-reduced-motion:reduce){.keyboard-motion{display:none}}
