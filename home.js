@@ -93,3 +93,40 @@ function scrollFrame(){moveFilm();
 let wheelFrame=0;
 function scheduleScrollFrame(){if(!wheelFrame)wheelFrame=requestAnimationFrame(()=>{wheelFrame=0;scrollFrame()})}
 addEventListener('scroll',scheduleScrollFrame,{passive:true});addEventListener('resize',scheduleScrollFrame);scrollFrame();
+
+// Editorial service directory: hover on desktop, tap on touch, arrows on keyboard.
+(function initServiceShowcase(){
+ const root=document.querySelector('#capabilities.service-showcase');
+ if(!root)return;
+ const tabs=Array.from(root.querySelectorAll('.service-tab'));
+ const panels=tabs.map(tab=>document.getElementById(tab.getAttribute('aria-controls')));
+ if(!tabs.length||panels.some(panel=>!panel))return;
+ let active=0;
+ function select(index,focus=false){
+  if(index!==active){
+   active=index;
+   tabs.forEach((tab,i)=>{
+    const on=i===index;
+    tab.setAttribute('aria-selected',String(on));
+    tab.tabIndex=on?0:-1;
+    panels[i].classList.toggle('is-active',on);
+    panels[i].inert=!on;
+    if(on)panels[i].removeAttribute('aria-hidden');
+    else panels[i].setAttribute('aria-hidden','true');
+   });
+  }
+  if(focus)tabs[index].focus({preventScroll:true});
+ }
+ tabs.forEach((tab,i)=>{
+  tab.addEventListener('pointerenter',event=>{
+   if(event.pointerType==='mouse'&&matchMedia('(hover:hover) and (pointer:fine)').matches)select(i);
+  });
+  tab.addEventListener('focus',()=>select(i));
+  tab.addEventListener('click',event=>{event.preventDefault();select(i,true)});
+  tab.addEventListener('keydown',event=>{
+   const keys={ArrowDown:(i+1)%tabs.length,ArrowUp:(i+tabs.length-1)%tabs.length,Home:0,End:tabs.length-1};
+   if(Object.prototype.hasOwnProperty.call(keys,event.key)){event.preventDefault();select(keys[event.key],true)}
+   else if(event.key===' '){event.preventDefault();select(i,true)}
+  });
+ });
+})();
