@@ -8,7 +8,7 @@
 /* Home services — retain the original light layout, add a changing visual below the CTA. */
 #capabilities .service-visual{
  position:relative;isolation:isolate;overflow:hidden;
- width:min(100%,clamp(240px,29vw,440px));aspect-ratio:3/2;
+ width:100%;aspect-ratio:3/2;
  margin-top:clamp(28px,3.7vw,58px);border-radius:clamp(8px,1vw,14px);
  background:#d9dbe4;box-shadow:0 14px 34px #161b6f14;
 }
@@ -23,7 +23,7 @@
  background:url('assets/services-editorial.webp') var(--photo-x) var(--photo-y)/300% 200% no-repeat;
 }
 @media(max-width:760px){
- #capabilities .service-visual{width:100%;max-width:440px;margin-top:30px}
+ #capabilities .service-visual{margin-top:30px}
 }
 @media(prefers-reduced-motion:reduce){
  #capabilities .service-visual-frame{transition:none}
