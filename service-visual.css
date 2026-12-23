@@ -58,14 +58,14 @@
 #capabilities .is-ready .service-heading{margin-bottom:0;align-items:flex-end}
 #capabilities .is-ready .service-deck{
  position:absolute;inset:0;padding:0;display:block;perspective:1550px;perspective-origin:56% 55%;
- --service-card-width:min(clamp(200px,28vw,370px),39svh);
+ --service-card-width:min(clamp(200px,28vw,370px),37svh);
  -webkit-mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent),linear-gradient(to bottom,transparent,#000 5%,#000 94%,transparent);
  -webkit-mask-composite:source-in;
  mask-image:linear-gradient(to right,transparent,#000 3%,#000 97%,transparent),linear-gradient(to bottom,transparent,#000 5%,#000 94%,transparent);
  mask-composite:intersect;
 }
 #capabilities .is-ready .service-glass-card{
- position:absolute;top:62%;left:56%;width:var(--service-card-width);height:calc(var(--service-card-width)*1.15);
+ position:absolute;top:55%;left:56%;width:var(--service-card-width);height:calc(var(--service-card-width)*1.15);
  transform-origin:center;will-change:transform;backface-visibility:hidden;transition:background .27s,color .25s,border-color .25s,box-shadow .25s;
  padding:clamp(15px,1.7vw,24px);cursor:pointer;
  border-radius:clamp(14px,1.5vw,22px);
@@ -154,7 +154,7 @@
  #capabilities .is-ready .service-heading h2{font-size:clamp(44px,5vw,76px)}
  #capabilities .is-ready .label5{margin-bottom:8px}
  #capabilities .is-ready .service-deck{--service-card-width:min(25vw,36svh)}
- #capabilities .is-ready .service-glass-card{top:64%}
+ #capabilities .is-ready .service-glass-card{top:56%}
  #capabilities .service-popover{top:1%;padding:14px 20px;width:320px}
  #capabilities .service-popover-name{font-size:24px}
  #capabilities .service-popover-desc{font-size:13px;margin:5px 0 7px}

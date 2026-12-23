@@ -57,15 +57,15 @@
   const n=cards.length,cardWidth=cards[0].offsetWidth;
   const mobile=deck.clientWidth<=760;
   const gap=cardWidth*(mobile?.64:.53);
-  const maxDist=deck.clientWidth<=760?2.7:3;
+  const leftSpan=mobile?n/2:3.7,rightSpan=n-leftSpan;
   cards.forEach((card,i)=>{
-   // Wrap only at the invisible far side of the deck.
-   const delta=((i-t+n/2)%n+n)%n-n/2,dist=Math.abs(delta);
+   // Bias the visible deck toward the left, fading each end before wrapping.
+   const delta=((i-t+leftSpan)%n+n)%n-leftSpan,dist=Math.abs(delta);
    const lift=clamp(1-dist),x=delta*gap;
-   const y=-x*(mobile?.16:.23)-lift*Math.min(45,cardWidth*.14);
+   const y=-x*(mobile?.16:.14)-lift*Math.min(45,cardWidth*.14);
    const z=lift*68-dist*19;
-   const scale=1+lift*.055-Math.min(dist,3)*.014;
-   const opacity=clamp((maxDist-dist)/.38);
+   const scale=1+lift*.055-Math.min(dist,3)*(mobile?.014:.035);
+   const opacity=Math.min(clamp((delta+leftSpan)/.45),clamp((rightSpan-delta)/.35));
    card.style.transform='translate(-50%,-50%) translate3d('+x+'px,'+y+'px,'+z+'px) rotateZ('+((mobile?-24:-31)+lift*2)+'deg) rotateY('+(-37+lift*7)+'deg) rotateX(10deg) scale('+scale+')';
    card.style.zIndex=String(100-Math.round(dist*20));
    card.style.opacity=String(opacity);
