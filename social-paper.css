@@ -89,3 +89,59 @@
   #campaigns .social-art-caption span{font-size:38px}
 }
 @media(prefers-reduced-motion:reduce){#campaigns .social-paper{transition:none}}
+
+/* Scroll-driven clothesline. The stage pins; native page scrolling drives the rail. */
+#campaigns.social5{overflow:clip}
+#campaigns .social-scroll-track{
+  --hang-space:clamp(76px,10svh,122px);
+  --hang-drop:clamp(16px,3svh,32px);
+  --rail-gap:clamp(28px,3.7vw,62px);
+  --rail-pad:clamp(28px,2.7vw,44px);
+  --paper-width:clamp(190px,min(365px,26vw,calc((100svh - var(--head,76px) - 238px)*.74)),365px);
+  width:min(100%,1460px);margin:clamp(26px,4vw,64px) auto 0;position:relative;
+}
+#campaigns .social-scroll-stage{
+  position:relative;width:100%;overflow-x:auto;overflow-y:hidden;
+  scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:#b5b6bf transparent;
+  overscroll-behavior-x:contain;
+}
+#campaigns .social-paper-gallery{
+  display:flex;flex-flow:row nowrap;align-items:flex-start;
+  width:max-content;min-width:100%;gap:var(--rail-gap);margin:0;
+  padding:var(--hang-space) var(--rail-pad) clamp(35px,5svh,55px);
+  isolation:auto;
+}
+#campaigns .social-paper{
+  --drop:0px;
+  flex:0 0 var(--paper-width);width:var(--paper-width);margin:var(--drop) 0 0;
+  scroll-snap-align:center;transform-origin:50% calc(14px - var(--hang-space) - var(--drop));
+}
+#campaigns .social-paper:nth-child(even){--drop:var(--hang-drop);margin-top:var(--drop)}
+#campaigns .paper-clip::after{height:calc(var(--hang-space) + var(--drop) - 37px)}
+#campaigns .social-scroll-stage::before{
+  content:"";position:absolute;top:14px;left:0;right:0;height:1px;pointer-events:none;
+  background:linear-gradient(90deg,transparent,#5e626966 6%,#5e626966 94%,transparent);z-index:1;
+}
+#campaigns .social-scroll-track.is-scroll-ready{height:calc(var(--stage-height) + var(--scroll-run))}
+#campaigns .social-scroll-track.is-scroll-ready .social-scroll-stage{
+  position:sticky;top:var(--sticky-top,var(--head,76px));overflow:clip;
+  scroll-snap-type:none;
+  mask-image:linear-gradient(to right,transparent,#000 1.8%,#000 98.2%,transparent);
+}
+#campaigns .social-scroll-track.is-scroll-ready .social-paper-gallery{will-change:transform}
+#campaigns .social-scroll-track.is-scroll-ready .social-paper{will-change:transform;transform:perspective(1150px) rotateY(var(--paper-y,0deg)) rotateX(var(--paper-x,0deg)) rotateZ(var(--paper-z,0deg));backface-visibility:visible}
+#campaigns .social-art--dhaba{background:linear-gradient(145deg,#12313b,#071b26 76%);color:#ffd29a}
+#campaigns .social-art--dhaba .social-art-cover{background-image:url('assets/67.webp');background-size:200% auto;background-position:right top;aspect-ratio:1.18}
+#campaigns .social-art--dhaba .social-art-caption small{color:#f4e3cc}
+#campaigns .social-all{margin-top:clamp(16px,2vw,30px)}
+@media(max-width:600px){
+  #campaigns .social-scroll-track{--paper-width:clamp(185px,min(79vw,340px,calc((100svh - var(--head,62px) - 216px)*.74)),340px);--rail-gap:32px;--rail-pad:22px;--hang-space:clamp(66px,9svh,88px);--hang-drop:18px}
+  #campaigns .social-paper-gallery{padding-bottom:35px}
+  #campaigns .social-paper{padding:12px}
+  #campaigns .social-paper-caption{padding-top:10px}
+  #campaigns .social-art-caption span{font-size:clamp(24px,8vw,38px)}
+}
+@media(prefers-reduced-motion:reduce){
+  #campaigns .social-scroll-stage{scroll-behavior:auto}
+  #campaigns .social-paper{transform:none!important}
+}
