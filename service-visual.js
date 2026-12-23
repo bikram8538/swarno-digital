@@ -1,6 +1,6 @@
 // Service showcase: native scroll drives depth and position; a card click selects
 // its matching scroll position. Normal links remain available without JavaScript.
-(function initServiceGlassDeck(){
+(function initServiceOrbit(){
  const root=document.querySelector('#capabilities');
  if(!root)return;
  const film=root.querySelector('.service-film'),stage=root.querySelector('.service-stage'),
@@ -33,11 +33,9 @@
   });
   if(animate&&panel.animate){
    if(popAnimation)popAnimation.cancel();
-   const tilt=getComputedStyle(panel).getPropertyValue('--popover-tilt').trim()||'-4deg';
    popAnimation=panel.animate([
-    {opacity:.55,transform:'translate(-50%,24px) rotate('+tilt+') scale(.93)'},
-    {opacity:1,transform:'translate(-50%,-5px) rotate('+tilt+') scale(1.025)',offset:.72},
-    {opacity:1,transform:'translate(-50%,0) rotate('+tilt+') scale(1)'}
+    {opacity:.35,transform:'translateY(10px)'},
+    {opacity:1,transform:'translateY(0)'}
    ],{duration:360,easing:'cubic-bezier(.2,.7,.24,1)'});
   }
  }
@@ -54,23 +52,22 @@
   const t=clamp((top-box.top)/range)*(cards.length-1);
   const index=Math.round(t);
   select(index,active>=0);
-  const n=cards.length,cardWidth=cards[0].offsetWidth;
-  const mobile=deck.clientWidth<=760;
-  const gap=cardWidth*(mobile?.64:.53);
-  const leftSpan=mobile?n/2:3.7,rightSpan=n-leftSpan;
+  const n=cards.length,W=deck.clientWidth,H=deck.clientHeight;
+  const mobile=W<=760;
   cards.forEach((card,i)=>{
-   // Bias the visible deck toward the left, fading each end before wrapping.
-   const delta=((i-t+leftSpan)%n+n)%n-leftSpan,dist=Math.abs(delta);
-   const lift=clamp(1-dist),x=delta*gap;
-   const y=-x*(mobile?.16:.14)-lift*Math.min(45,cardWidth*.14);
-   const z=lift*68-dist*19;
-   const scale=1+lift*.055-Math.min(dist,3)*(mobile?.014:.035);
-   const opacity=Math.min(clamp((delta+leftSpan)/.45),clamp((rightSpan-delta)/.35));
-   card.style.transform='translate(-50%,-50%) translate3d('+x+'px,'+y+'px,'+z+'px) rotateZ('+((mobile?-24:-31)+lift*2)+'deg) rotateY('+(-37+lift*7)+'deg) rotateX(10deg) scale('+scale+')';
+   const delta=((i-t+n/2)%n+n)%n-n/2,dist=Math.abs(delta);
+   const lift=clamp(1-dist);
+   const x=-W*(mobile?.22:.29)*(1-Math.cos(delta*.49));
+   const y=delta*H*(mobile?.17:.205)-lift*H*.025;
+   const z=lift*75-dist*32;
+   const scale=1+lift*.085-dist*.06;
+   const opacity=clamp((2.85-dist)/.65);
+   const roll=delta*11-5;
+   card.style.transform='translate(-50%,-50%) translate3d('+x+'px,'+y+'px,'+z+'px) rotateZ('+roll+'deg) rotateY('+(-10+delta*4)+'deg) rotateX('+(22-delta*5)+'deg) scale('+scale+')';
    card.style.zIndex=String(100-Math.round(dist*20));
    card.style.opacity=String(opacity);
    card.style.visibility=opacity>.02?'visible':'hidden';
-   card.style.pointerEvents=opacity>.1?'auto':'none';
+   card.style.pointerEvents=opacity>.15?'auto':'none';
    if(opacity>.02)card.removeAttribute('aria-hidden');else card.setAttribute('aria-hidden','true');
   });
   lastProgress=t;
@@ -107,7 +104,9 @@
  cards.forEach((card,i)=>{
   card.addEventListener('click',event=>{
    if(!ready||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button!==0)return;
-   event.preventDefault();jump(i);
+   event.preventDefault();
+   if(i===active){location.href=data[i].href;return;}
+   jump(i);
   });
   card.addEventListener('keydown',event=>{
    if(!ready)return;
