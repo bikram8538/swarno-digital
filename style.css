@@ -72,17 +72,22 @@ nav{left:0}nav a[aria-current]:not(:last-child){color:var(--r)}
 #work #film.wheel-ready{height:calc(100svh - var(--head) + var(--wheel-steps)*clamp(180px,34svh,300px))}
 #work .wheel-ready #stage{position:sticky;top:var(--head);height:calc(100svh - var(--head));min-height:0;display:grid;grid-template-columns:25% 75%;align-items:stretch;overflow:hidden;overflow:clip}
 #work .wheel-ready .wheel-deck{
- display:block;position:relative;padding:0;min-width:0;min-height:0;
- /* Fade the full stack, including its shadows, at the stage's clipping edges. */
+ display:block;position:relative;grid-column:1/-1;grid-row:1;padding:0;min-width:0;min-height:0;
+ /* Span the stage so rotating cards never hit the old text-column mask edge.
+    Feather only at the outer stage boundaries, including the shadows. */
  --wheel-fade:clamp(36px,10svh,100px);
- -webkit-mask-image:linear-gradient(to bottom,transparent,#000 var(--wheel-fade),#000 calc(100% - var(--wheel-fade)),transparent);
- mask-image:linear-gradient(to bottom,transparent,#000 var(--wheel-fade),#000 calc(100% - var(--wheel-fade)),transparent)
+ --wheel-side-fade:clamp(12px,3vw,48px);
+ --wheel-arc-x:.30;
+ -webkit-mask-image:linear-gradient(to bottom,transparent,#000 var(--wheel-fade),#000 calc(100% - var(--wheel-fade)),transparent),linear-gradient(to right,transparent,#000 var(--wheel-side-fade),#000 calc(100% - var(--wheel-side-fade)),transparent);
+ -webkit-mask-composite:source-in;
+ mask-image:linear-gradient(to bottom,transparent,#000 var(--wheel-fade),#000 calc(100% - var(--wheel-fade)),transparent),linear-gradient(to right,transparent,#000 var(--wheel-side-fade),#000 calc(100% - var(--wheel-side-fade)),transparent);
+ mask-composite:intersect
 }
-#work .wheel-ready .wheel-card{position:absolute;left:44%;top:50%;width:min(54vw,740px,84svh);aspect-ratio:auto;box-shadow:0 22px 45px #121a4838,0 0 0 1px #161b6f15;transform-origin:center;will-change:transform;backface-visibility:hidden;transition:none}
+#work .wheel-ready .wheel-card{position:absolute;left:58%;top:50%;width:min(54vw,740px,84svh);aspect-ratio:auto;box-shadow:0 22px 45px #121a4838,0 0 0 1px #161b6f15;transform-origin:center;will-change:transform;backface-visibility:hidden;transition:none}
 #work .wheel-ready .wheel-card img{height:auto;aspect-ratio:1.6;object-fit:cover}
 #work .wheel-ready .wheel-card-name{display:none}
 #work .wheel-ready .wheel-card.is-current{box-shadow:0 28px 65px #121a4840,0 0 0 1px #161b6f20}
-#work .wheel-ready .wheel-info{position:relative;z-index:110;align-self:center;padding:0 0 0 5vw;min-width:0;pointer-events:none}
+#work .wheel-ready .wheel-info{position:relative;grid-column:1;grid-row:1;z-index:110;align-self:center;padding:0 0 0 5vw;min-width:0;pointer-events:none}
 #work .wheel-category{font:11px/1.5 monospace;letter-spacing:.075em;text-transform:uppercase;color:#4d5275;margin-bottom:13px}
 #work #wheelName{font-size:clamp(26px,3.3vw,62px);line-height:1.03;letter-spacing:-.06em;margin:0 0 30px;text-wrap:balance;overflow-wrap:anywhere}
 #work .wheel-controls{display:flex;gap:12px;align-items:center;pointer-events:auto}
@@ -94,7 +99,7 @@ nav{left:0}nav a[aria-current]:not(:last-child){color:var(--r)}
  #work .heading{padding:56px 5vw 25px}
  #work .wheel-deck{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
  #work .wheel-ready #stage{grid-template-columns:100%;grid-template-rows:minmax(0,1fr) auto}
- #work .wheel-ready .wheel-deck{grid-row:1;grid-column:1}
+ #work .wheel-ready .wheel-deck{grid-row:1;grid-column:1;--wheel-arc-x:.40}
  #work .wheel-ready .wheel-card{left:50%;top:50%;width:min(84vw,560px,83svh);padding:clamp(8px,2.2vw,16px);border-radius:15px}
  #work .wheel-ready .wheel-info{grid-row:2;grid-column:1;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 5vw 22px;background:transparent;box-shadow:none}
  #work .wheel-details{min-width:0;flex:1}
@@ -111,8 +116,8 @@ nav{left:0}nav a[aria-current]:not(:last-child){color:var(--r)}
 @media(max-height:500px) and (orientation:landscape){
  #work .wheel-ready #stage{grid-template-columns:25% 75%;grid-template-rows:100%}
  #work .wheel-ready .wheel-info{grid-row:1;grid-column:1;display:block;padding:0 0 0 5vw;background:transparent;box-shadow:none}
- #work .wheel-ready .wheel-deck{grid-row:1;grid-column:2}
- #work .wheel-ready .wheel-card{width:min(53vw,84svh);left:44%;padding:clamp(6px,1.2vw,13px)}
+ #work .wheel-ready .wheel-deck{grid-row:1;grid-column:1/-1;--wheel-arc-x:.30}
+ #work .wheel-ready .wheel-card{width:min(53vw,84svh);left:58%;padding:clamp(6px,1.2vw,13px)}
  #work .wheel-ready .wheel-deck{--wheel-fade:24px}
  #work #wheelName{font-size:clamp(20px,3.2vw,35px);margin-bottom:12px}
 }
