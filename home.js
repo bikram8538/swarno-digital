@@ -50,7 +50,7 @@ function moveFilm(){
   wheelPrev.disabled=active===0;
   wheelNext.disabled=active===n-1;
  }
- const radiusY=deck.clientHeight*.57, radiusX=deck.clientWidth*.42;
+ const radiusY=deck.clientHeight*.64, radiusX=deck.clientWidth*.40;
  panels.forEach((el,i)=>{
   // Wrap at the far side of the wheel; that part remains outside the visible arc.
   const d=((i-t+n/2)%n+n)%n-n/2,dist=Math.abs(d),theta=d*.34;
