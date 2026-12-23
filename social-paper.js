@@ -6,7 +6,10 @@
  const cards=[...rail.querySelectorAll('.social-paper')];
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
  const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
- let travel=0,run=0,stickyTop=0,enabled=false,frame=0,lastX=null,impulse=0,sway=0,velocity=0,previousTime=0;
+ let travel=0,run=0,stickyTop=0,enabled=false,frame=0,lastX=null,impulse=0,sway=0,velocity=0,previousTime=0,positions=[];
+ // Preload the small archive images just before entering the rail.
+ const warmImages=()=>rail.querySelectorAll("img").forEach(img=>{img.loading="eager";img.decoding="async"});
+ if("IntersectionObserver" in window){const loader=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){warmImages();loader.disconnect()}},{rootMargin:"125% 0px"});loader.observe(track)}else warmImages();
  function reset(){
   enabled=false;track.classList.remove('is-scroll-ready');
   track.style.removeProperty('--stage-height');track.style.removeProperty('--scroll-run');track.style.removeProperty('--sticky-top');
@@ -19,6 +22,7 @@
   const navHeight=nav?.getBoundingClientRect().height||0;
   const viewHeight=document.documentElement.clientHeight;
   travel=Math.max(0,rail.offsetWidth-stage.clientWidth);
+  positions=cards.map(card=>card.offsetLeft+card.offsetWidth/2);
   const available=viewHeight-navHeight;
   // Small landscape screens and reduced motion keep a native swipeable rail.
   if(reduced.matches||travel<8||stage.offsetHeight>available+1){reset();return;}
@@ -49,7 +53,7 @@
   rail.style.transform='translate3d('+(-x).toFixed(2)+'px,0,0)';
   const center=stage.clientWidth/2;
   cards.forEach((card,i)=>{
-   const offset=card.offsetLeft+card.offsetWidth/2-x-center;
+   const offset=positions[i]-x-center;
    const relative=clamp(offset/(center||1),-1,1);
    const phase=progress*Math.PI*3.5-i*.8;
    // Rotate about the two suspension strings, not the card's centre.
